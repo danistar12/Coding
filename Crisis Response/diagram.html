@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuakeAid System Architecture</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+    .layer {
+      margin-bottom: 32px;
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      border-radius: 4px;
+    }
+    .layer-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+      color: var(--accent-ai);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .component {
+      padding: 12px;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .component-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .arrow {
+      text-align: center;
+      color: var(--accent-ai);
+      font-size: 20px;
+      margin: 16px 0;
+      font-weight: 700;
+    }
+    .safeguard-box {
+      background-color: rgba(236, 72, 153, 0.05);
+      border-left: 3px solid var(--accent-human);
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 3px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .safeguard-title {
+      font-weight: 600;
+      color: var(--accent-human);
+      margin-bottom: 4px;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    .hitl-highlight {
+      background-color: rgba(96, 165, 250, 0.1);
+      border-left: 3px solid var(--accent-ai);
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+    .hitl-title {
+      font-weight: 600;
+      color: var(--accent-ai);
+      margin-bottom: 4px;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div style="max-width: 1000px; margin: 0 auto; padding: 20px;">
+    <!-- Header -->
+    <div style="text-align: center; margin-bottom: 32px;">
+      <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 8px;">⚡ QuakeAid System Architecture</h1>
+      <p style="color: var(--text-secondary); font-size: 12px;">Privacy-Preserving, Human-in-the-Loop AI for Emergency Response</p>
+    </div>
+
+    <!-- Layer 1: Data Ingestion -->
+    <div class="layer">
+      <div class="layer-title">🔵 Layer 1: Real-Time & Historical Data Ingestion</div>
+      <div class="component-grid">
+        <div class="component">
+          <div class="component-icon">📞</div>
+          <div>911/311 Calls & Chat</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Emergency reports, text crisis info</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">🛰️</div>
+          <div>Satellite Imagery</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Damage mapping, coverage assessment</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">🚁</div>
+          <div>Drone Video Feeds</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Real-time rubble detection, assessments</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">📊</div>
+          <div>Sensor Networks</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Structural health, gas, seismic monitoring</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">🌦️</div>
+          <div>Weather & Traffic</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Route planning, accessibility modeling</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">🏥</div>
+          <div>Hospital Systems</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Bed occupancy, supply inventory</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">📱</div>
+          <div>Social Media</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Crowd-sourced reports, rumors vs. facts</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">🗺️</div>
+          <div>City Infrastructure</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Maps, building codes, critical facilities</div>
+        </div>
+      </div>
+
+      <div class="safeguard-box">
+        <div class="safeguard-title">🔐 Privacy Safeguards</div>
+        Data minimization • Anonymization where feasible • Strict access controls • Consent-based integration • Rapid data deletion on incident closure
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- Layer 2: AI Processing -->
+    <div class="layer">
+      <div class="layer-title">🟢 Layer 2: AI Processing & Intelligence</div>
+      <div class="component-grid">
+        <div class="component">
+          <div class="component-icon">👁️</div>
+          <div>Computer Vision</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Rubble detection, building damage classification, crowd density estimation</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">🗣️</div>
+          <div>NLP Engine</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Triage extraction, rumor filtering, priority signal detection</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">🌍</div>
+          <div>Geospatial Analytics</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Damage heatmaps, accessibility maps, shelter routes</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">⚠️</div>
+          <div>Anomaly Detection</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Sensor outliers, unusual patterns, crowd movements</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">🚛</div>
+          <div>Routing & Logistics</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Vehicle routing, supply optimization, multisource fusion</div>
+        </div>
+      </div>
+
+      <div class="safeguard-box">
+        <div class="safeguard-title">⚙️ Model Governance</div>
+        Confidence scoring on all outputs • Bias testing across neighborhoods • Model cards documenting limitations • Regular audits • Guardrails against overreliance
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- Layer 3: Decision Support & HITL -->
+    <div class="layer">
+      <div class="layer-title">🔵 Layer 3: Decision Support & Human-in-the-Loop</div>
+
+      <div style="background-color: var(--bg-tertiary); padding: 16px; border-radius: 4px; margin-bottom: 12px;">
+        <div style="font-size: 12px; font-weight: 600; margin-bottom: 12px; color: var(--accent-ai);">Decision Gate Framework</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+          <div style="padding: 8px; background-color: var(--bg-primary); border-left: 3px solid #84cc16; border-radius: 3px;">
+            <div style="font-size: 11px; font-weight: 600; color: #84cc16;">LOW RISK</div>
+            <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Supply distribution, routine status updates</div>
+            <div style="font-size: 10px; margin-top: 4px; color: var(--accent-ai);">→ Automated delegation</div>
+          </div>
+          <div style="padding: 8px; background-color: var(--bg-primary); border-left: 3px solid #f59e0b; border-radius: 3px;">
+            <div style="font-size: 11px; font-weight: 600; color: #f59e0b;">MEDIUM RISK</div>
+            <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Route recommendations, resource reallocation</div>
+            <div style="font-size: 10px; margin-top: 4px; color: #f59e0b;">→ Human review suggested</div>
+          </div>
+          <div style="padding: 8px; background-color: var(--bg-primary); border-left: 3px solid #ef4444; border-radius: 3px;">
+            <div style="font-size: 11px; font-weight: 600; color: #ef4444;">HIGH RISK</div>
+            <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Rescue deployment, life-critical decisions</div>
+            <div style="font-size: 10px; margin-top: 4px; color: #ef4444;">→ Mandatory human approval</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hitl-highlight">
+        <div class="hitl-title">👥 Human-in-the-Loop Roles & Validation</div>
+        <ul style="margin-left: 16px;">
+          <li style="margin-bottom: 4px;"><strong>Incident Commander:</strong> Oversees risk picture, approves high-impact actions, sets prioritization</li>
+          <li style="margin-bottom: 4px;"><strong>Operations Chief (SAR):</strong> Validates AI-dispatched teams, reassigns tasks as conditions change</li>
+          <li style="margin-bottom: 4px;"><strong>Medical Lead:</strong> Interprets triage outputs, coordinates patient routing & supply needs</li>
+          <li style="margin-bottom: 4px;"><strong>Logistics Lead:</strong> Approves resource allocations and transport routes</li>
+          <li style="margin-bottom: 4px;"><strong>Field Liaisons:</strong> On-site validators who confirm AI-suggested actions in field</li>
+          <li style="margin-bottom: 4px;"><strong>AI Governance Officer:</strong> Monitors explainability, audits decisions, ensures compliance</li>
+        </ul>
+      </div>
+
+      <div class="safeguard-box">
+        <div class="safeguard-title">🛡️ Resilience & Fallback</div>
+        Explicit go/no-go gates on critical decisions • Audit trail of all approvals/rejections • Manual override at any stage • Offline mode for field ops • Regular drills testing human-only control
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- Layer 4: User Interfaces -->
+    <div class="layer">
+      <div class="layer-title">🟡 Layer 4: Operator & Field Interfaces</div>
+      <div class="component-grid">
+        <div class="component">
+          <div class="component-icon">🖥️</div>
+          <div>Operator Dashboard</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Map-centric situational awareness, AI recommendations with confidence scores, HITL approval controls, audit log</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">📱</div>
+          <div>Field App</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Task checklist, quick report submission, resource requests, offline-capable</div>
+        </div>
+        <div class="component">
+          <div class="component-icon">📊</div>
+          <div>Analytics Dashboard</div>
+          <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Response metrics, survivor reach rate, resource utilization, bias monitoring</div>
+        </div>
+      </div>
+
+      <div class="safeguard-box">
+        <div class="safeguard-title">🎯 Explainability & Transparency</div>
+        Every recommendation shows: (1) Confidence score, (2) Data sources used, (3) Rationale explanation, (4) Risks & considerations, (5) Impact estimate
+      </div>
+    </div>
+
+    <!-- Bottom Summary -->
+    <div style="background-color: rgba(96, 165, 250, 0.05); border: 1px solid var(--border-color); padding: 20px; border-radius: 4px; margin-top: 32px; text-align: center;">
+      <div style="font-weight: 600; margin-bottom: 8px;">QuakeAid Core Principles</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; font-size: 12px; margin-top: 12px;">
+        <div>
+          <div style="color: var(--accent-ai); font-weight: 600; margin-bottom: 4px;">Explainability</div>
+          <div style="color: var(--text-secondary);">Why each decision, confidence levels, data sources</div>
+        </div>
+        <div>
+          <div style="color: var(--accent-human); font-weight: 600; margin-bottom: 4px;">Shared Control</div>
+          <div style="color: var(--text-secondary);">Human approval gates, override capability, audit trail</div>
+        </div>
+        <div>
+          <div style="color: #22c55e; font-weight: 600; margin-bottom: 4px;">Resilience</div>
+          <div style="color: var(--text-secondary);">Offline mode, manual fallback, redundant validation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Navigation -->
+    <div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-secondary); font-size: 11px;">
+      <a href="home.html" style="color: var(--accent-ai); text-decoration: none; margin-right: 16px;">← Back to Hub</a>
+      <a href="index.html" style="color: var(--accent-ai); text-decoration: none; margin-right: 16px;">Dashboard</a>
+      <a href="brief.html" style="color: var(--accent-ai); text-decoration: none;">→ Project Brief</a>
+      <div style="margin-top: 12px;">QuakeAid Prototype v1.0 | Designed for Human-Centered AI in Crisis Response</div>
+    </div>
+  </div>
+</body>
+</html>

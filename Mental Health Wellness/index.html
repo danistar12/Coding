@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina Haven | Mental Health Wellness AI Companion Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-left"></div>
+  <div class="ambient ambient-right"></div>
+
+  <main class="page-shell">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Mental Health Wellness AI Companion</p>
+        <h1>Lumina Haven</h1>
+        <p class="lede">
+          Clear, direct, and honest when the AI gets it wrong.
+        </p>
+        <div class="hero-actions">
+          <button class="pill-button is-active" data-state-target="normal">Normal chat</button>
+          <button class="pill-button" data-state-target="failure">Simulate failure</button>
+          <button class="pill-button" data-state-target="offline">Offline mode</button>
+          <button class="pill-button crisis-button" data-state-target="crisis">I’m in crisis</button>
+        </div>
+      </div>
+
+      <div class="lantern-stage" aria-label="Lumina Haven lantern status">
+        <div class="lantern-halo"></div>
+        <div class="lantern-core" id="lanternCore">
+          <div class="lantern-glass"></div>
+          <div class="lantern-flame"></div>
+        </div>
+        <div class="status-card" id="statusCard">
+          <span class="status-label" id="statusLabel">Present and listening</span>
+          <p id="statusMessage">I’m here with you. We can keep this simple and direct.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel chat-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Main chat screen</p>
+            <h2>Conversation space</h2>
+          </div>
+          <div class="signal-chip" id="connectionChip">Connected</div>
+        </div>
+
+        <div class="chat-stream" id="chatStream" aria-live="polite"></div>
+
+        <div class="quick-tools">
+          <button class="tool-button" data-recovery="rephrase">Try rephrasing</button>
+          <button class="tool-button" data-recovery="different">Let’s try something different</button>
+          <button class="tool-button" data-recovery="undo">Undo & start fresh</button>
+        </div>
+
+        <div class="composer">
+          <div class="composer-input">I’m overwhelmed and need help sorting out what I’m feeling.</div>
+          <button class="send-button">Send</button>
+        </div>
+      </article>
+
+      <article class="panel recovery-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Failure-ready recovery</p>
+            <h2>What happens when the model misses</h2>
+          </div>
+        </div>
+
+        <div class="recovery-stack">
+          <div class="recovery-step">
+            <span class="step-dot"></span>
+            <div>
+              <h3>1. The AI admits uncertainty</h3>
+              <p>Plain-language acknowledgment without blame, deflection, or clinical jargon.</p>
+            </div>
+          </div>
+          <div class="recovery-step">
+            <span class="step-dot"></span>
+            <div>
+              <h3>2. Recovery options stay visible</h3>
+              <p>Users can rephrase, switch approaches, reach a human, or restart.</p>
+            </div>
+          </div>
+          <div class="recovery-step">
+            <span class="step-dot"></span>
+            <div>
+              <h3>3. Crisis support is always accessible</h3>
+              <p>Immediate connection to a real person or 988 resources stays one tap away.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="failure-card" id="failureCard">
+          <p class="failure-message" id="failureMessage">
+            I’m sorry — I may not be understanding you clearly. That’s my miss, not yours.
+          </p>
+          <div class="failure-actions">
+            <button class="recovery-button">Try again</button>
+            <button class="recovery-button">Switch approach</button>
+            <button class="recovery-button primary">Reach a real person</button>
+            <button class="recovery-button">Restart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel brief-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">One-page system brief</p>
+            <h2>Why Lumina Haven exists</h2>
+          </div>
+        </div>
+
+        <div class="brief-block">
+          <h3>Personal motivation</h3>
+          <p>I wanted to replace cold, clinical mental health interfaces with something that feels human, usable, and clear when people are under pressure.</p>
+        </div>
+        <div class="brief-block">
+          <h3>Human-AI collaboration</h3>
+          <p>Transparency, error tolerance, trust-building, and user agency stay visible even when the AI makes a mistake.</p>
+        </div>
+        <div class="brief-block">
+          <h3>Real-world readiness</h3>
+          <p>The demo assumes today’s tech: sentiment analysis, speech-to-text, safety-tuned LLMs, human escalation, and offline exercises.</p>
+        </div>
+
+        <div class="flow-map" aria-label="Failure flow diagram">
+          <div class="flow-node">Input</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node central">Lantern AI</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">Recover</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="offline-banner" id="offlineBanner" hidden>
+      <div>
+        <p class="panel-kicker">Offline screen</p>
+        <h2>Network unavailable, but local tools still work.</h2>
+        <p>Pre-loaded grounding tools and journaling prompts remain available without internet.</p>
+      </div>
+      <button class="tool-button ghost">Start breathing exercise</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

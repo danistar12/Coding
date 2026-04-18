@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Operations Escalation Brief | Print Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="print.css" />
+</head>
+<body>
+  <div class="screen-toolbar">
+    <a href="index.html" class="btn secondary">Back to Interactive Demo</a>
+    <button class="btn" onclick="window.print()">Export to PDF</button>
+  </div>
+
+  <main class="report">
+    <header class="report-header">
+      <p class="report-label">MOD 13 SUBMISSION</p>
+      <h1>Human-AI Collaboration Brief</h1>
+      <h2>Domain: IT Operations (Data Center Incident Escalation)</h2>
+      <p class="meta">Prepared: April 17, 2026</p>
+    </header>
+
+    <section class="section page-break-avoid">
+      <h3>1. Task and Expert Reasoning Chosen</h3>
+      <p>
+        The selected task is incident escalation in data center operations: deciding which tickets remain at Tier 1
+        and which should be routed to Tier 2 engineering. Senior operators traditionally used a practical heuristic:
+        escalate P1 incidents, customer-facing outages, and high-visibility incidents with repeated executive pressure.
+        This approach emphasized speed and visible urgency, and functioned as institutional knowledge passed through
+        operations culture.
+      </p>
+    </section>
+
+    <section class="section page-break-avoid">
+      <h3>2. What the AI Uncovered or Questioned</h3>
+      <p>
+        After analyzing 16 months of incident telemetry, escalation logs, and postmortems, the AI identified that
+        38% of incidents escalated by the legacy rule were resolved by Tier 1 within 30 minutes. In contrast, a quieter
+        group of incidents labeled as minor latency or intermittent packet loss showed longer resolution times and higher
+        delayed SLA risk.
+      </p>
+      <div class="callout">
+        <p>AI challenge: Are we escalating immediate noise, or latent systemic risk?</p>
+      </div>
+    </section>
+
+    <section class="section page-break-avoid">
+      <h3>3. Tacit Knowledge Surfaced and Formalized</h3>
+      <p>
+        During review, the specialist noted that red dashboards and loud customer reactions often trigger escalation.
+        The AI then mapped sentiment and severity against dependency topology and remediation permissions, showing that
+        low-affect incidents frequently crossed network, storage, and identity layers where Tier 1 lacked root-fix access.
+        The expert reframed the underlying logic: the real danger is quiet and coupled.
+      </p>
+      <p>
+        This surfaced tacit knowledge was formalized as a complexity-access model, making previously implicit judgment
+        explicit and reproducible.
+      </p>
+    </section>
+
+    <section class="section page-break-avoid">
+      <h3>4. Updated Workflow and Adaptive Collaboration</h3>
+      <ul>
+        <li>Escalate if the incident spans more than two infrastructure domains.</li>
+        <li>Escalate if remediation requires privileged cross-system actions unavailable to Tier 1.</li>
+        <li>Treat severity and customer tone as informative signals, not final escalation authority.</li>
+        <li>Run weekly specialist reviews on edge cases to refine AI thresholds.</li>
+      </ul>
+      <p>
+        This workflow preserves human judgment while improving consistency. The AI does not replace operators; it
+        stress-tests assumptions, exposes hidden patterns, and supports iterative policy refinement from operational
+        outcomes.
+      </p>
+    </section>
+
+    <footer class="report-footer">
+      <p>Word-count compliant write-up available in 03_Submission_Writeup_300-400_Words.md (347 words).</p>
+    </footer>
+  </main>
+</body>
+</html>

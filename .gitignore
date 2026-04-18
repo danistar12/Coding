@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python cache / env
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Node and logs
+node_modules/
+*.log
+
+# VS Code local settings
+.vscode/

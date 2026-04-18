@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuakeAid System Brief (PRRR)</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .brief-container {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 40px 30px;
+      background-color: white;
+      color: black;
+      line-height: 1.6;
+      font-family: Georgia, serif;
+      font-size: 11pt;
+    }
+    .brief-header {
+      text-align: center;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #333;
+      padding-bottom: 12px;
+    }
+    .brief-title {
+      font-size: 18pt;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .brief-subtitle {
+      font-size: 12pt;
+      color: #555;
+    }
+    .brief-section {
+      margin-bottom: 18px;
+    }
+    .brief-section-title {
+      font-size: 12pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      color: #0d1117;
+      border-left: 3px solid #0d1117;
+      padding-left: 8px;
+    }
+    .brief-section-body {
+      margin-left: 12px;
+      line-height: 1.5;
+    }
+    .brief-section-body p {
+      margin: 6px 0;
+    }
+    ul, ol {
+      margin: 6px 0;
+      margin-left: 20px;
+    }
+    li {
+      margin: 3px 0;
+    }
+    em {
+      font-style: italic;
+    }
+    strong {
+      font-weight: bold;
+    }
+    body {
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+    @media print {
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        max-height: none;
+      }
+      .brief-container {
+        padding: 20px;
+        background: white;
+      }
+    }
+    .print-hint {
+      text-align: center;
+      color: #666;
+      font-size: 10pt;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="brief-container">
+    <div class="print-hint">📄 Press Ctrl+P (or Cmd+P) to print or save as PDF</div>
+
+    <div class="brief-header">
+      <div class="brief-title">⚡ QuakeAid: Earthquake Aftermath AI-Coordinated Response</div>
+      <div class="brief-subtitle">Human-in-the-Loop AI Platform for Crisis Response | One-Page System Brief</div>
+    </div>
+
+    <!-- PERSONAL -->
+    <div class="brief-section">
+      <div class="brief-section-title">PERSONAL: Why This Scenario Matters</div>
+      <div class="brief-section-body">
+        <p>Earthquakes are among the deadliest natural disasters, with the most critical window for survivor rescue occurring in the first 72 hours. In that narrow window, responders must make life-or-death decisions under extreme uncertainty: Where are survivors most likely to be? What resources should go where? How do we avoid overreliance on faulty information or AI predictions that are wrong?</p>
+        <p>This scenario resonates because it sits at the intersection of human urgency, technological power, and ethical responsibility. Unlike a supply chain or financial optimization, a wrong decision here costs lives. Yet responding purely on intuition without AI-powered situational awareness also costs lives through inefficiency, delayed resource deployment, and missed survivors. The design challenge is: <em>How do we empower responders with AI insights without letting them defer critical decisions to a system they don't understand or trust?</em></p>
+      </div>
+    </div>
+
+    <!-- RELATABLE -->
+    <div class="brief-section">
+      <div class="brief-section-title">RELATABLE: Stakeholder Perspectives</div>
+      <div class="brief-section-body">
+        <p><strong>Survivors & Families:</strong> Need rapid rescue, medical care, and reunification. Distrust institutional responses perceived as slow or indifferent. Value transparency in why resources are prioritized where they are.</p>
+        <p><strong>Field Responders (SAR, Medical, Logistics):</strong> Operate under exhaustion, incomplete information, and moral weight. Want clear task assignments, real-time coordination, and tools that reduce cognitive load—not add to it. Require offline-capable, simple interfaces that work under stress.</p>
+        <p><strong>Incident Commander & Leadership:</strong> Need a 360° situational picture, resource bottleneck identification, and confidence intervals on AI estimates (not false precision). Require audit trails for accountability and the ability to override AI recommendations in the field.</p>
+        <p><strong>Communities & Local Leaders:</strong> Want equitable resource allocation, language accessibility, and assurance that algorithms don't reinforce existing disparities (e.g., wealthy neighborhoods getting more rescues than poor ones due to data bias).</p>
+        <p><strong>AI Governance & Compliance:</strong> Ensure privacy (personal data deletion post-incident), fairness (bias audits across neighborhoods), and safety (guardrails against system overconfidence leading to neglected areas).</p>
+      </div>
+    </div>
+
+    <!-- RELATIVE TO COURSE OBJECTIVES -->
+    <div class="brief-section">
+      <div class="brief-section-title">RELATIVE TO COURSE OBJECTIVES: Human-AI Collaboration Principles Applied</div>
+      <div class="brief-section-body">
+        <p><strong>Explainability:</strong> Every AI recommendation displays confidence scores, the data sources used to generate it, and a plain-language rationale (e.g., <em>"Deploy rescue team to Zone A due to rubble density [satellite + drone: 0.94 confidence], high casualty estimate [population model + 911 data], and accessibility for heavy equipment [GIS routing]"</em>). Responders see not just a recommendation, but <em>why</em> the AI made it, enabling informed override.</p>
+        <p><strong>Shared Control (Human-in-the-Loop):</strong> Critical actions require human approval. High-risk decisions (e.g., dispatching a rescue team) trigger a validation gate where the Incident Commander or Operations Chief reviews the AI's reasoning before go/no-go. Medium-risk decisions are flagged for optional review. Low-risk decisions (e.g., supply distribution) can be automated with a simple audit log. Field liaisons validate AI predictions on-site and feed back corrections.</p>
+        <p><strong>Resilience:</strong> The system degrades gracefully. If AI systems fail or lose connectivity, responders revert to manual coordination using paper maps and radio. Field app supports offline mode, caching tasks and reports locally; auto-syncs when connection is restored. Regular drills test human-only operations to ensure muscle memory.</p>
+        <p><strong>Fairness & Bias Mitigation:</strong> Algorithms are tested for bias across neighborhoods (e.g., do algorithms consistently neglect rural areas due to less sensor coverage?). Multilingual interfaces support diverse responders and communities. Transparency measures allow oversight: AI Governance Officer audits decision logs for disparities and triggers retraining if bias is detected.</p>
+      </div>
+    </div>
+
+    <!-- REAL-WORLD APPLICATION -->
+    <div class="brief-section">
+      <div class="brief-section-title">REAL-WORLD APPLICATION: Feasibility, Advances Needed & Success Metrics</div>
+      <div class="brief-section-body">
+        <p><strong>Feasible Today:</strong> NLP for triage extraction from 911 calls and social media; GIS-based routing and accessibility mapping; anomaly detection on sensor streams; basic object detection on drone video; historical damage models trained on past earthquakes; role-based access controls; audit logging frameworks.</p>
+        <p><strong>Near-Term (1-3 years):</strong> Real-time computer vision on drone/satellite feeds with higher accuracy; faster geospatial fusion across many data sources; integration with incident command systems (NIMS/ICS standards); multi-modal learning (combining imagery, text, sensor data).</p>
+        <p><strong>Future Advances Needed:</strong> City-scale sensor fusion (harmonizing data from 1000s of heterogeneous IoT devices); real-time structural engineering assessment from imagery; predictive modeling of cascade failures (e.g., gas leaks triggering fires); cultural & context-aware communication (not all communities trust AI equally); energy-efficient AI inference for offline/edge deployment.</p>
+        <p><strong>Success Metrics (Operationally):</strong> Time to first critical zone identification (target: &lt;5 min); time to first rescue team dispatch (target: &lt;15 min); survivor reach rate within 72-hour critical window (target: +25% vs. no AI baseline); resource utilization efficiency (target: reduce waste of supplies/fuel by 30%); responder cognitive load (survey: perceived usability, situation awareness confidence).</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #ccc; text-align: center; font-size: 9pt; color: #666;">
+      <p>QuakeAid Prototype v1.0 | AI Class Project | <a href="home.html" style="color: #0d1117;">Back to Hub</a> | <a href="index.html" style="color: #0d1117;">Dashboard</a> | <a href="diagram.html" style="color: #0d1117;">System Diagram</a></p>
+    </div>
+  </div>
+</body>
+</html>

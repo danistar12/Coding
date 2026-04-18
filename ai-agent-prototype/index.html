@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent for Accessibility</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header>
+        <h1>Accessible AI Agent</h1>
+        <p>Enhancing LLM usability for all individuals with disabilities</p>
+    </header>
+    <nav aria-label="Accessibility controls">
+        <button id="high-contrast-toggle" aria-label="Toggle high contrast mode">High Contrast</button>
+        <button id="reduce-motion-toggle" aria-label="Toggle reduced motion">Reduce Motion</button>
+    </nav>
+    <main id="main-content">
+        <section id="settings" aria-labelledby="settings-heading">
+            <h2 id="settings-heading">Accessibility Settings</h2>
+            <div class="setting-group">
+                <label for="font-size">Font Size:</label>
+                <select id="font-size" aria-describedby="font-size-desc">
+                    <option value="small">Small</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="large">Large</option>
+                    <option value="extra-large">Extra Large</option>
+                </select>
+                <span id="font-size-desc" class="sr-only">Adjust text size for better readability</span>
+            </div>
+            <div class="setting-group">
+                <label for="language">Language:</label>
+                <select id="language" aria-describedby="language-desc">
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="zh">Chinese</option>
+                    <option value="ar">Arabic</option>
+                </select>
+                <span id="language-desc" class="sr-only">Select your preferred language for the interface</span>
+            </div>
+            <div class="setting-group">
+                <label for="simplify-language">Simplify Language:</label>
+                <input type="checkbox" id="simplify-language" aria-describedby="simplify-desc">
+                <span id="simplify-desc" class="sr-only">Enable simplified language for easier understanding</span>
+            </div>
+            <div class="setting-group">
+                <button id="tts-toggle" aria-label="Toggle text-to-speech for AI responses">Enable Text-to-Speech</button>
+                <button id="voice-input" aria-label="Use voice input instead of typing">Voice Input</button>
+                <button id="keyboard-nav-toggle" aria-label="Toggle enhanced keyboard navigation">Enhanced Keyboard Nav</button>
+            </div>
+        </section>
+        <section id="chat" aria-labelledby="chat-heading">
+            <h2 id="chat-heading">Chat with AI</h2>
+            <div id="chat-history" role="log" aria-live="polite" aria-label="Chat history"></div>
+            <div id="input-area">
+                <label for="user-input" class="sr-only">Your message to the AI</label>
+                <textarea id="user-input" placeholder="Type your message..." aria-describedby="input-help"></textarea>
+                <span id="input-help" class="sr-only">Type your question or message here. Press Enter or click Send to submit.</span>
+                <button id="send-btn" aria-label="Send your message to the AI">Send</button>
+                <button id="edit-response" aria-label="Edit the last AI response">Edit Last Response</button>
+                <button id="clear-chat" aria-label="Clear all chat messages">Clear Chat</button>
+                <button id="show-feedback-btn" aria-label="Provide feedback on the AI response" style="display: none;">Rate Response</button>
+            </div>
+        </section>
+        <section id="feedback" aria-labelledby="feedback-heading">
+            <h2 id="feedback-heading">Feedback</h2>
+            <p id="feedback-instruction">Help improve the AI by rating and commenting on the last response.</p>
+            <div class="rating-section">
+                <label for="overall-rating">Overall Rating:</label>
+                <div class="star-rating" id="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5" aria-label="5 stars"><label for="star5" title="5 stars">★</label>
+                    <input type="radio" id="star4" name="rating" value="4" aria-label="4 stars"><label for="star4" title="4 stars">★</label>
+                    <input type="radio" id="star3" name="rating" value="3" aria-label="3 stars"><label for="star3" title="3 stars">★</label>
+                    <input type="radio" id="star2" name="rating" value="2" aria-label="2 stars"><label for="star2" title="2 stars">★</label>
+                    <input type="radio" id="star1" name="rating" value="1" aria-label="1 star"><label for="star1" title="1 star">★</label>
+                </div>
+            </div>
+            <div class="feedback-categories">
+                <fieldset>
+                    <legend>What aspects would you like to comment on?</legend>
+                    <div class="category-options">
+                        <input type="checkbox" id="accuracy" name="category" value="accuracy">
+                        <label for="accuracy">Accuracy</label>
+                        <input type="checkbox" id="clarity" name="category" value="clarity">
+                        <label for="clarity">Clarity</label>
+                        <input type="checkbox" id="helpfulness" name="category" value="helpfulness">
+                        <label for="helpfulness">Helpfulness</label>
+                        <input type="checkbox" id="tone" name="category" value="tone">
+                        <label for="tone">Tone/Style</label>
+                        <input type="checkbox" id="speed" name="category" value="speed">
+                        <label for="speed">Response Speed</label>
+                        <input type="checkbox" id="other" name="category" value="other">
+                        <label for="other">Other</label>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="feedback-input-section">
+                <label for="feedback-input">Your detailed feedback:</label>
+                <textarea id="feedback-input" placeholder="Please share your thoughts on the AI's response. What was good? What could be improved?" aria-describedby="feedback-help" rows="4"></textarea>
+                <span id="feedback-help" class="sr-only">Share your thoughts on the AI's response to help improve it.</span>
+            </div>
+            <div class="feedback-actions">
+                <button id="submit-feedback" aria-label="Submit your feedback">Submit Feedback</button>
+                <button id="skip-feedback" aria-label="Skip providing feedback this time">Skip for Now</button>
+            </div>
+            <div id="feedback-history" class="feedback-history" style="display: none;">
+                <h3>Recent Feedback</h3>
+                <div id="feedback-list"></div>
+            </div>
+        </section>
+        <section id="help" aria-labelledby="help-heading">
+            <h2 id="help-heading">Help & Instructions</h2>
+            <div id="help-content">
+                <p>Welcome to the Accessible AI Agent! This tool is designed to make interacting with AI easier for everyone.</p>
+                <ul>
+                    <li>Use the settings above to customize the interface to your needs.</li>
+                    <li>Type your message in the text area or use voice input.</li>
+                    <li>The AI will respond, and you can edit its response if needed.</li>
+                    <li>Provide feedback to help improve the AI.</li>
+                </ul>
+            </div>
+            <button id="toggle-help" aria-label="Show or hide help information">Toggle Help</button>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #16202a;
+  --ink-soft: #3a4a58;
+  --line: #cad2db;
+  --paper: #ffffff;
+  --accent: #0d5c8a;
+
+  --font-head: "Literata", serif;
+  --font-body: "Source Sans 3", sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #eff3f7;
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+.screen-toolbar {
+  max-width: 900px;
+  margin: 16px auto 0;
+  padding: 0 14px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btn {
+  border: 1px solid #2e6d92;
+  background: #0d5c8a;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn.secondary {
+  background: #fff;
+  color: #0d5c8a;
+}
+
+.report {
+  max-width: 900px;
+  margin: 12px auto 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(30, 42, 54, 0.14);
+  padding: 28px;
+}
+
+.report-header {
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.report-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12px;
+  margin: 0 0 6px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  color: var(--ink);
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  color: #2a3d4d;
+}
+
+.meta {
+  color: #4b6070;
+  margin: 0;
+}
+
+.section {
+  margin-bottom: 16px;
+}
+
+.section h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.section p,
+.section li {
+  color: var(--ink-soft);
+}
+
+.callout {
+  border-left: 4px solid var(--accent);
+  background: #edf5fb;
+  padding: 8px 11px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 8px;
+}
+
+ul {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.report-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 8px;
+  color: #4b6070;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .report {
+    margin: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    padding: 18px 14px;
+  }
+
+  h1 {
+    font-size: 1.65rem;
+  }
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.65in;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .screen-toolbar {
+    display: none;
+  }
+
+  .report {
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .page-break {
+    break-before: page;
+  }
+
+  .page-break-avoid {
+    break-inside: avoid;
+  }
+}

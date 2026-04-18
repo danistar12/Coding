@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISM | Verified Journalism Workflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-grain"></div>
+
+  <main class="deck">
+    <header class="masthead">
+      <p class="ticker">LIVE DESK FEED · TRANSPARENCY PROTOCOL ACTIVE</p>
+      <div class="brand-row">
+        <h1>PRISM</h1>
+        <p>Editorial command interface for verified AI-assisted investigations.</p>
+      </div>
+    </header>
+
+    <section class="control-board">
+      <article class="board-card mission-card">
+        <p class="panel-kicker">Investigation controls</p>
+        <h2>Select workflow scenario</h2>
+        <p class="lede">
+          Switch state views to simulate how a story moves from ingestion to public release.
+        </p>
+
+        <div class="hero-actions">
+          <button class="pill-button is-active" data-workflow-state="intake">Source Intake</button>
+          <button class="pill-button" data-workflow-state="revision">Needs Revision</button>
+          <button class="pill-button" data-workflow-state="verified">Ready to Publish</button>
+          <button class="pill-button alert-button" data-workflow-state="error">Escalate Incident</button>
+        </div>
+
+        <div class="quick-tools">
+          <button class="tool-button" data-action="flag">Flag for revision</button>
+          <button class="tool-button" data-action="note">Add editor note</button>
+          <button class="tool-button" data-action="restart">Restart analysis</button>
+        </div>
+      </article>
+
+      <article class="board-card signal-card" aria-label="PRISM verification center">
+        <div class="signal-shell" id="prismLens">
+          <div class="signal-ring outer"></div>
+          <div class="signal-ring inner"></div>
+          <div class="signal-core"></div>
+        </div>
+        <div class="status-card" id="statusCard">
+          <span class="status-label" id="statusLabel">Intake: Source review</span>
+          <p id="statusMessage">Raw data ingested. Waiting for journalist verification.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="news-grid">
+      <article class="board-card workflow-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Pipeline monitor</p>
+            <h2>Story integrity sequence</h2>
+          </div>
+          <div class="signal-chip" id="auditChip">Audit: 5 checkpoints</div>
+        </div>
+
+        <div class="workflow-stream" id="workflowStream">
+          <div class="stage-item active" data-stage="intake">
+            <div class="stage-marker">1</div>
+            <div class="stage-info">
+              <h3>Data Ingestion</h3>
+              <p>3 source bundles parsed with identity and metadata scans.</p>
+            </div>
+            <div class="stage-status">→ In progress</div>
+          </div>
+
+          <div class="stage-item" data-stage="source-check">
+            <div class="stage-marker">2</div>
+            <div class="stage-info">
+              <h3>Source Verification</h3>
+              <p>Reporter confidence and legal authenticity checks run in parallel.</p>
+            </div>
+            <div class="stage-status">Pending</div>
+          </div>
+
+          <div class="stage-item" data-stage="pattern">
+            <div class="stage-marker">3</div>
+            <div class="stage-info">
+              <h3>Pattern Recognition</h3>
+              <p>Anomaly engine highlights concentrations and outlier events.</p>
+            </div>
+            <div class="stage-status">Pending</div>
+          </div>
+
+          <div class="stage-item" data-stage="bias">
+            <div class="stage-marker">4</div>
+            <div class="stage-info">
+              <h3>Bias Audit</h3>
+              <p>Independent reviewer validates framing and demographic context.</p>
+            </div>
+            <div class="stage-status">Pending</div>
+          </div>
+
+          <div class="stage-item" data-stage="approval">
+            <div class="stage-marker">5</div>
+            <div class="stage-info">
+              <h3>Final Approval</h3>
+              <p>Editorial desk signs off with methodology disclosure attached.</p>
+            </div>
+            <div class="stage-status">Pending</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="board-card audit-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Audit wire</p>
+            <h2>Chronological log</h2>
+          </div>
+        </div>
+
+        <div class="audit-log">
+          <div class="audit-entry" data-severity="info">
+            <span class="entry-time">09:00</span>
+            <span class="entry-tag">DATA</span>
+            <p>Sources ingested and parsed.</p>
+          </div>
+          <div class="audit-entry" data-severity="warning">
+            <span class="entry-time">09:15</span>
+            <span class="entry-tag">PII</span>
+            <p>47 personal identifiers flagged. Legal review queued.</p>
+          </div>
+          <div class="audit-entry" data-severity="pending">
+            <span class="entry-time">--:--</span>
+            <span class="entry-tag">VERIFY</span>
+            <p>Awaiting journalist source verification.</p>
+          </div>
+        </div>
+
+        <div class="recovery-card" id="recoveryCard" hidden>
+          <p class="recovery-message">Context gap detected. Choose an intervention before publication can proceed.</p>
+          <div class="recovery-actions">
+            <button class="recovery-button">Add context layer</button>
+            <button class="recovery-button">Consult with bias reviewer</button>
+            <button class="recovery-button primary">Override and proceed</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="board-card brief-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Editorial principles</p>
+            <h2>How PRISM protects trust</h2>
+          </div>
+        </div>
+
+        <div class="brief-grid">
+          <div class="brief-block">
+            <h3>Traceable Decisions</h3>
+            <p>Each machine suggestion is logged with author, rationale, and revision history.</p>
+          </div>
+          <div class="brief-block">
+            <h3>Bias Counterweights</h3>
+            <p>Risk scoring triggers external review before conclusions can shape headlines.</p>
+          </div>
+          <div class="brief-block">
+            <h3>Privacy Guardrails</h3>
+            <p>Sensitive identities are isolated with explicit approval requirements.</p>
+          </div>
+          <div class="brief-block">
+            <h3>Public Accountability</h3>
+            <p>Published reports disclose where AI influenced collection, ranking, and framing.</p>
+          </div>
+        </div>
+
+        <div class="flow-map" aria-label="PRISM verification flow">
+          <div class="flow-node">Raw Leads</div>
+          <div class="flow-arrow">01</div>
+          <div class="flow-node central">PRISM Desk</div>
+          <div class="flow-arrow">02</div>
+          <div class="flow-node">Verified Story</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="governance-grid">
+      <article class="board-card governance-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Step 2</p>
+            <h2>Define collaboration roles</h2>
+          </div>
+        </div>
+        <div class="roles-grid">
+          <div class="role-card ai-role">
+            <h3>AI Role: Assistant</h3>
+            <p>PRISM proposes leads, ranks evidence confidence, and highlights risks, but does not make publication decisions.</p>
+          </div>
+          <div class="role-card">
+            <h3>Human: Investigative Reporter</h3>
+            <p>Validates source relevance, confirms context, and approves factual framing before draft completion.</p>
+          </div>
+          <div class="role-card">
+            <h3>Human: Editor</h3>
+            <p>Controls final narrative, assigns revisions, and decides whether a claim is publishable.</p>
+          </div>
+          <div class="role-card">
+            <h3>Human: Legal and Ethics Reviewer</h3>
+            <p>Handles high-risk ambiguity, privacy exposure, and bias concerns through mandatory escalation review.</p>
+          </div>
+        </div>
+        <p class="escalation-note"><strong>Escalation path:</strong> Unclear sourcing, demographic sensitivity, or unresolved model conflicts are escalated from Reporter to Editor to Legal and Ethics Reviewer before publication can continue.</p>
+      </article>
+
+      <article class="board-card governance-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Step 3</p>
+            <h2>Map the workflow</h2>
+          </div>
+        </div>
+
+        <div class="workflow-diagram" aria-label="Low to mid-fidelity collaboration workflow diagram">
+          <div class="diag-node input">Input: Documents, datasets, interviews</div>
+          <div class="diag-arrow">→</div>
+          <div class="diag-node ai">AI Action: Parse, cluster, flag anomalies</div>
+          <div class="diag-arrow">→</div>
+          <div class="diag-node human">Reporter Touchpoint: Validate evidence and context</div>
+          <div class="diag-arrow">→</div>
+          <div class="diag-node review">Checkpoint: Editor + Ethics review</div>
+          <div class="diag-arrow">→</div>
+          <div class="diag-node output">Output: Verified story with methodology note</div>
+        </div>
+        <p class="diagram-note">This layout can be translated into Figma, Canva, PowerPoint, Google Slides, or draw.io for presentation-quality visuals.</p>
+      </article>
+
+      <article class="board-card governance-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Step 4</p>
+            <h2>Add ethical guardrails</h2>
+          </div>
+        </div>
+
+        <div class="guardrail-grid">
+          <div class="guardrail-item">
+            <h3>Bias</h3>
+            <p>Bias checks run at pattern analysis and before final sign-off. Disproportionate impact triggers mandatory reviewer escalation.</p>
+          </div>
+          <div class="guardrail-item">
+            <h3>Privacy</h3>
+            <p>PII is automatically flagged, masked in shared views, and requires explicit legal approval for disclosure.</p>
+          </div>
+          <div class="guardrail-item">
+            <h3>Transparency</h3>
+            <p>Each AI suggestion is tagged with confidence, source links, and reviewer identity in the audit trail.</p>
+          </div>
+          <div class="guardrail-item">
+            <h3>Error Recovery</h3>
+            <p>Detected errors generate visible alerts, a correction ticket, and a documented remediation action before workflow resumes.</p>
+          </div>
+        </div>
+
+        <p class="escalation-note"><strong>Accountability logging:</strong> PRISM stores timestamped decisions, role ownership, escalation outcomes, and override rationale to preserve traceability across the full story lifecycle.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

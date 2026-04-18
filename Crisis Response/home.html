@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuakeAid - Project Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(236, 72, 153, 0.05) 100%);
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 40px;
+    }
+    .hero-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 40px 20px;
+    }
+    .nav-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 24px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+    .nav-card:hover {
+      border-color: var(--accent-ai);
+      background-color: var(--bg-tertiary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(96, 165, 250, 0.15);
+    }
+    .nav-card-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+    .nav-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .nav-card-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .nav-card-tag {
+      display: inline-block;
+      padding: 4px 8px;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+    .nav-card-cta {
+      align-self: flex-start;
+      padding: 8px 12px;
+      background-color: rgba(96, 165, 250, 0.1);
+      border: 1px solid var(--accent-ai);
+      color: var(--accent-ai);
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-card:hover .nav-card-cta {
+      background-color: var(--accent-ai);
+      color: var(--bg-primary);
+    }
+    .footer-section {
+      max-width: 1200px;
+      margin: 60px auto 0;
+      padding: 40px 20px;
+      border-top: 2px solid var(--border-color);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+      padding: 20px;
+      background-color: var(--bg-secondary);
+      border-radius: 4px;
+    }
+    .feature-item {
+      padding: 12px;
+      border-left: 3px solid var(--accent-ai);
+    }
+    .feature-item-title {
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: var(--accent-ai);
+    }
+    .feature-item-desc {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-title">⚡ QuakeAid</div>
+    <div class="hero-subtitle">Earthquake Aftermath AI-Coordinated Response System</div>
+    <div style="color: var(--text-secondary); font-size: 12px; max-width: 600px; margin: 0 auto;">
+      Privacy-preserving, human-in-the-loop AI platform for emergency response • Explainability • Resilience • Shared Control
+    </div>
+  </div>
+
+  <!-- Navigation Cards -->
+  <div class="nav-grid">
+    <!-- Dashboard -->
+    <a href="index.html" class="nav-card">
+      <div class="nav-card-icon">🖥️</div>
+      <div class="nav-card-title">Operator Dashboard</div>
+      <div class="nav-card-tag">INTERACTIVE PROTOTYPE</div>
+      <div class="nav-card-desc">
+        Live situational awareness map, AI recommendations with human-in-the-loop approval controls, real-time alert feed, and decision audit trail.
+      </div>
+      <span class="nav-card-cta">→ Open Dashboard</span>
+    </a>
+
+    <!-- Field App -->
+    <a href="field.html" class="nav-card">
+      <div class="nav-card-icon">📱</div>
+      <div class="nav-card-title">Field Responder App</div>
+      <div class="nav-card-tag">MOBILE INTERFACE</div>
+      <div class="nav-card-desc">
+        Task checklist, quick incident reporting, resource requests, offline-capable sync, and real-time communication with command center.
+      </div>
+      <span class="nav-card-cta">→ Open Field App</span>
+    </a>
+
+    <!-- Architecture Diagram -->
+    <a href="diagram.html" class="nav-card">
+      <div class="nav-card-icon">📊</div>
+      <div class="nav-card-title">System Architecture</div>
+      <div class="nav-card-tag">VISUAL DIAGRAM</div>
+      <div class="nav-card-desc">
+        4-layer system design showing data ingestion, AI processing, human-in-the-loop decision support, and user interfaces with ethical safeguards.
+      </div>
+      <span class="nav-card-cta">→ View Diagram</span>
+    </a>
+
+    <!-- Project Brief -->
+    <a href="brief.html" class="nav-card">
+      <div class="nav-card-icon">📄</div>
+      <div class="nav-card-title">PRRR Project Brief</div>
+      <div class="nav-card-tag">ONE-PAGE WRITEUP</div>
+      <div class="nav-card-desc">
+        Personal motivation, relatable stakeholder perspectives, course objectives alignment, and real-world feasibility assessment. Print-ready.
+      </div>
+      <span class="nav-card-cta">→ Read Brief</span>
+    </a>
+  </div>
+
+  <!-- System Overview -->
+  <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px;">
+    <div style="font-size: 16px; font-weight: 700; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.1em;">QuakeAid Features</div>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feature-item-title">🤖 AI Capabilities</div>
+        <div class="feature-item-desc">Computer vision, NLP, geospatial analytics, anomaly detection, logistics optimization</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-title">👥 Human-in-the-Loop</div>
+        <div class="feature-item-desc">Mandatory approval gates for critical decisions, role-based validation, audit trails</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-title">🔐 Privacy & Security</div>
+        <div class="feature-item-desc">Data minimization, anonymization, strict access controls, rapid deletion</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-title">📈 Explainability</div>
+        <div class="feature-item-desc">Confidence scores, data source attribution, rationale explanation on every recommendation</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-title">🛡️ Resilience</div>
+        <div class="feature-item-desc">Offline mode, manual fallback, graceful degradation, redundant validation</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-title">🌍 Fairness</div>
+        <div class="feature-item-desc">Bias testing, multilingual support, equitable resource allocation monitoring</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenario Data Overview -->
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px 40px 20px;">
+    <div style="font-size: 16px; font-weight: 700; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.1em;">Simulated Earthquake Scenario</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+      <div class="card">
+        <div style="font-size: 11px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; margin-bottom: 4px;">6 Damage Zones</div>
+        <div style="font-size: 20px; font-weight: 700; color: var(--severity-critical);">A–F</div>
+        <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Critical to Low severity</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 11px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; margin-bottom: 4px;">Active Incidents</div>
+        <div style="font-size: 20px; font-weight: 700; color: var(--severity-high);">8</div>
+        <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Multi-type alerts</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 11px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; margin-bottom: 4px;">AI Recommendations</div>
+        <div style="font-size: 20px; font-weight: 700; color: var(--accent-ai);">5</div>
+        <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Prioritized by system</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 11px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; margin-bottom: 4px;">Available Resources</div>
+        <div style="font-size: 20px; font-weight: 700; color: var(--severity-clear);">8</div>
+        <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Teams & equipment</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 11px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; margin-bottom: 4px;">Est. Casualties</div>
+        <div style="font-size: 20px; font-weight: 700; color: var(--severity-high);">1,035</div>
+        <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Across all zones</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 11px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; margin-bottom: 4px;">Affected Population</div>
+        <div style="font-size: 20px; font-weight: 700; color: #f59e0b);">103,000+</div>
+        <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Needing support</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-section">
+    <div style="font-weight: 600; margin-bottom: 12px;">QuakeAid v1.0 | AI Class Project</div>
+    <div>Privacy-preserving, human-centered AI for emergency response coordination</div>
+    <div style="margin-top: 16px; color: var(--text-secondary);">All components are fully functional. Start with the <strong>Operator Dashboard</strong> to see the system in action.</div>
+  </div>
+</body>
+</html>

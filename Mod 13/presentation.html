@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS OPS | Presentation View</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="presentation.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="kicker">IT OPERATIONS · MOD 13 · HUMAN-AI DEBATE</p>
+    <h1>Escalation Reframed for Data Centers</h1>
+    <p class="subtitle">From loud urgency to quiet systemic risk. Created by: Danielle S. Lloyd</p>
+  </header>
+
+  <main class="slides">
+    <section class="slide">
+      <p class="slide-tag">Slide 1 · The Question</p>
+      <h2>When should an incident be escalated to Tier 2?</h2>
+      <p>
+        Legacy triage rule: escalate P1 events, customer-visible outages, and incidents with executive pressure.
+        Fast under stress, but optimized for visible urgency.
+      </p>
+      <div class="metric-strip">
+        <article>
+          <h3>38%</h3>
+          <p>of legacy escalations resolved by Tier 1 in under 30 minutes.</p>
+        </article>
+        <article>
+          <h3>16 months</h3>
+          <p>incident logs, telemetry, and postmortems analyzed by AI.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="slide-tag">Slide 2 · AI Counter-Pattern</p>
+      <h2>Urgency was not complexity</h2>
+      <p>
+        Low-drama tickets labeled minor latency and intermittent packet loss had longer resolution times,
+        higher delayed SLA risk, and wider dependency impact.
+      </p>
+      <blockquote>
+        Are we escalating immediate noise, or latent systemic risk?
+      </blockquote>
+    </section>
+
+    <section class="slide">
+      <p class="slide-tag">Slide 3 · Human-AI Exchange</p>
+      <h2>Tacit knowledge surfaced</h2>
+      <div class="dialogue">
+        <article>
+          <p class="speaker">Specialist</p>
+          <p>If dashboards are red and customers are loud, we escalate.</p>
+        </article>
+        <article>
+          <p class="speaker">AI</p>
+          <p>Tone predicts urgency, not always remediation complexity. Quiet incidents often involve cross-domain dependencies.</p>
+        </article>
+        <article>
+          <p class="speaker">Specialist</p>
+          <p>We escalate what looks critical, but the real danger is quiet and coupled.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="slide-tag">Slide 4 · New Policy</p>
+      <h2>Complexity + Access Gate</h2>
+      <ol>
+        <li>Escalate if incident spans more than two infrastructure domains.</li>
+        <li>Escalate if root fix needs privileged cross-system actions Tier 1 cannot perform.</li>
+        <li>Keep severity and sentiment as signals, not final authority.</li>
+        <li>Review edge cases weekly and tune thresholds with outcomes.</li>
+      </ol>
+      <div class="closing">
+        <p class="closing-lead">Result</p>
+        <p>Human judgment remains central, while AI makes hidden logic explicit, consistent, and adaptable.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
