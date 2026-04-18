@@ -28,6 +28,37 @@ body {
   line-height: 1.5;
 }
 
+.view-nav {
+  max-width: 1120px;
+  margin: 16px auto 0;
+  padding: 0 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-link {
+  display: inline-block;
+  text-decoration: none;
+  border: 1px solid #d79469;
+  color: #7d3717;
+  background: rgba(255, 247, 240, 0.88);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nav-link:hover {
+  border-color: #b35b30;
+}
+
+.nav-link.is-active {
+  background: rgba(15, 125, 115, 0.14);
+  border-color: #0f7d73;
+  color: #0e5f58;
+}
+
 .hero {
   max-width: 1120px;
   margin: 0 auto;

@@ -28,8 +28,32 @@ body {
   margin: 16px auto 0;
   padding: 0 14px;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.view-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-link {
+  border: 1px solid #2e6d92;
+  background: #fff;
+  color: #0d5c8a;
+  border-radius: 999px;
+  padding: 8px 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.nav-link.is-active {
+  background: #0d5c8a;
+  color: #fff;
 }
 
 .btn {

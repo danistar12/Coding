@@ -61,6 +61,39 @@ body {
   gap: 18px;
 }
 
+.view-nav {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 16px auto 0;
+  padding: 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-link {
+  display: inline-block;
+  text-decoration: none;
+  border: 1px solid rgba(130, 205, 224, 0.45);
+  color: var(--cyan);
+  background: rgba(8, 29, 43, 0.65);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-link:hover {
+  border-color: rgba(94, 232, 255, 0.9);
+}
+
+.nav-link.is-active {
+  background: rgba(57, 244, 199, 0.2);
+  color: var(--teal);
+  border-color: rgba(57, 244, 199, 0.65);
+}
+
 .card {
   background: linear-gradient(165deg, rgba(11, 35, 49, 0.8), rgba(7, 22, 33, 0.88));
   border: 1px solid var(--line);
